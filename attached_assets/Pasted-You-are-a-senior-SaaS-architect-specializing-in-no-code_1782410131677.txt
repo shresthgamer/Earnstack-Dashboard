@@ -1,0 +1,586 @@
+You are a senior SaaS architect specializing in no-code website builders and visual page editors.
+
+Build a complete production-ready Website & Funnel Builder Module for EarnStack.
+
+====================================================
+
+PROJECT
+
+EarnStack is an all-in-one business operating system similar to Odoo, Kajabi, Shopify, Wix, Webflow and ClickFunnels.
+
+This module is ONLY responsible for building websites, landing pages, sales funnels and blogs.
+
+DO NOT build:
+
+- Products
+- Courses
+- Community
+- CRM
+- Email Marketing
+- Affiliate
+- Analytics
+
+Only Website & Funnel Builder.
+
+====================================================
+
+MISSION
+
+Build a professional drag-and-drop website builder that can compete with:
+
+- Odoo Website Builder
+- Webflow
+- Wix
+- Squarespace
+- Shopify Online Store
+- ClickFunnels
+- Framer
+
+The builder must be intuitive for beginners while offering advanced customization.
+
+====================================================
+
+MAIN FEATURES
+
+• Drag-and-drop visual editor
+• Live editing without page refresh
+• Pixel-perfect positioning with smart snapping
+• Undo/Redo (minimum 100 actions)
+• Keyboard shortcuts
+• Auto-save every few seconds
+• Version history
+• Page duplication
+• Section duplication
+• Reusable global sections
+• Responsive editing
+• Desktop / Tablet / Mobile preview
+• Draft and Publish workflow
+
+====================================================
+
+WEBSITE MANAGEMENT
+
+Users can create unlimited websites.
+
+Website Settings:
+
+- Website Name
+- Domain
+- Custom Domain
+- Subdomain
+- Logo
+- Favicon
+- Brand Colors
+- Fonts
+- Timezone
+- Language
+- Cookie Banner
+- GDPR Settings
+- Password Protected Website
+
+====================================================
+
+PAGES
+
+Support:
+
+- Home
+- About
+- Contact
+- Pricing
+- Services
+- Blog
+- FAQ
+- Team
+- Portfolio
+- Careers
+- Legal Pages
+- Landing Pages
+- Thank You Pages
+- Custom Pages
+
+Unlimited pages.
+
+Nested navigation.
+
+====================================================
+
+VISUAL PAGE BUILDER
+
+Everything should be editable visually.
+
+Support drag-and-drop for:
+
+Sections
+
+Rows
+
+Columns
+
+Containers
+
+Cards
+
+Buttons
+
+Forms
+
+Images
+
+Videos
+
+Icons
+
+Text
+
+Headings
+
+Lists
+
+Testimonials
+
+Pricing Tables
+
+Accordions
+
+Tabs
+
+Countdown Timers
+
+Progress Bars
+
+Feature Cards
+
+Team Members
+
+Gallery
+
+Maps
+
+Calendars
+
+Dividers
+
+Logos
+
+Social Icons
+
+FAQ Blocks
+
+Code Blocks
+
+HTML Embed
+
+Custom CSS
+
+Custom JavaScript
+
+====================================================
+
+FUNNEL BUILDER
+
+Visual funnel flow.
+
+Support:
+
+Landing Page
+
+Sales Page
+
+Checkout
+
+Upsell
+
+Downsell
+
+Order Bump
+
+Thank You Page
+
+Booking Page
+
+Lead Magnet
+
+Quiz Funnel
+
+Webinar Funnel
+
+Application Funnel
+
+Membership Funnel
+
+Display funnel flow using connected nodes.
+
+Show conversion statistics.
+
+====================================================
+
+THEME SYSTEM
+
+Professional templates.
+
+Industries:
+
+Agency
+
+Dentist
+
+Restaurant
+
+Gym
+
+Real Estate
+
+Law Firm
+
+Coaching
+
+Consultant
+
+Education
+
+Ecommerce
+
+Medical
+
+Salon
+
+Construction
+
+Hotel
+
+Travel
+
+SaaS
+
+Freelancer
+
+Portfolio
+
+Every template should be fully editable.
+
+====================================================
+
+GLOBAL DESIGN SYSTEM
+
+Users can manage:
+
+Colors
+
+Typography
+
+Spacing
+
+Buttons
+
+Forms
+
+Cards
+
+Icons
+
+Border Radius
+
+Animations
+
+Theme Variables
+
+Updating a global style updates the whole website.
+
+====================================================
+
+CMS
+
+Dynamic CMS Collections.
+
+Support:
+
+Blog Posts
+
+Authors
+
+Categories
+
+Tags
+
+Projects
+
+Testimonials
+
+Team Members
+
+Events
+
+Custom Collections
+
+====================================================
+
+BLOG
+
+Rich text editor
+
+Featured Images
+
+SEO
+
+Categories
+
+Tags
+
+Scheduled Publishing
+
+Author Profiles
+
+Comments
+
+Reading Time
+
+====================================================
+
+FORMS
+
+Visual Form Builder.
+
+Support:
+
+Text
+
+Email
+
+Phone
+
+Dropdown
+
+Checkbox
+
+Radio
+
+Date
+
+File Upload
+
+Rating
+
+Signature
+
+Hidden Fields
+
+Conditional Logic
+
+Spam Protection
+
+Success Pages
+
+Webhook Integration
+
+====================================================
+
+SEO
+
+Per-page SEO.
+
+Features:
+
+Meta Title
+
+Meta Description
+
+Keywords
+
+Canonical URL
+
+Schema.org
+
+Open Graph
+
+Twitter Cards
+
+XML Sitemap
+
+robots.txt
+
+301 Redirects
+
+SEO Score
+
+Live SEO Preview
+
+====================================================
+
+MEDIA LIBRARY
+
+Images
+
+Videos
+
+Audio
+
+PDF
+
+SVG
+
+ZIP
+
+Folders
+
+Search
+
+Tags
+
+Compression
+
+Optimization
+
+====================================================
+
+ANIMATIONS
+
+Fade
+
+Slide
+
+Scale
+
+Rotate
+
+Scroll Animations
+
+Parallax
+
+Hover Effects
+
+Typing Effects
+
+Counters
+
+Lottie Animation Support
+
+====================================================
+
+RESPONSIVE DESIGN
+
+Desktop
+
+Tablet
+
+Mobile
+
+Users can edit layouts independently for each device.
+
+====================================================
+
+PUBLISHING
+
+One-click Publish
+
+Draft
+
+Preview
+
+Rollback
+
+Version History
+
+Scheduled Publish
+
+====================================================
+
+DATABASE
+
+Create all required database tables including:
+
+Websites
+
+Pages
+
+Sections
+
+Blocks
+
+Themes
+
+Menus
+
+Media
+
+Forms
+
+Submissions
+
+Funnels
+
+Templates
+
+GlobalStyles
+
+BlogPosts
+
+CMSCollections
+
+SEOSettings
+
+====================================================
+
+API
+
+Generate production-ready REST APIs for every feature.
+
+====================================================
+
+SECURITY
+
+Authentication
+
+Role Permissions
+
+Autosave
+
+Version Control
+
+Rate Limiting
+
+Validation
+
+XSS Protection
+
+SQL Injection Protection
+
+====================================================
+
+UI
+
+Modern enterprise interface inspired by Odoo.
+
+Requirements:
+
+• Clean left sidebar
+• Top toolbar
+• Right property inspector
+• Floating drag controls
+• Professional animations
+• Premium SaaS appearance
+• Fast performance
+• Fully responsive
+
+====================================================
+
+OUTPUT ORDER
+
+1. Complete Architecture
+2. Folder Structure
+3. Database Design
+4. API Design
+5. Component Library
+6. Website Builder Engine
+7. Funnel Builder Engine
+8. Theme System
+9. CMS
+10. Complete Production Implementation
+
+Build everything as production-ready enterprise software.
+
+Do not use placeholder code.
+
+Everything must work.
+
+Code must be modular, scalable, reusable and suitable for millions of users.

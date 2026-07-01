@@ -1,0 +1,312 @@
+You are a senior SaaS product engineer.
+
+Build a complete production-ready Product Creation Module for EarnStack.
+
+CONTEXT
+
+EarnStack is an all-in-one creator platform where users can create and sell:
+
+- Digital Products
+- Ebooks
+- Templates
+- Notion Packs
+- Software
+- AI Prompts
+- PDFs
+- Video Products
+- Audio Products
+- Membership Downloads
+- Resource Bundles
+- ZIP Files
+- Private Content
+
+This module is ONLY responsible for product creation and management.
+
+====================================================
+
+OBJECTIVE
+
+Build a world-class product creation experience that rivals:
+
+- Gumroad
+- Kajabi
+- Podia
+- Stan Store
+- Payhip
+- Shopify Digital Products
+
+====================================================
+
+PAGES TO BUILD
+
+1. Products Dashboard
+
+Features:
+- View all products
+- Search products
+- Filter by status
+- Filter by category
+- Sort by date
+- Sort by revenue
+- Sort by sales
+- Grid view
+- Table view
+- Product analytics overview
+
+Dashboard Metrics:
+- Total Products
+- Published Products
+- Draft Products
+- Total Revenue
+- Total Sales
+- Conversion Rate
+
+====================================================
+
+2. Create Product Page
+
+Multi-Step Product Builder
+
+Step 1: Basic Information
+
+Fields:
+- Product Name
+- Product Subtitle
+- Product Description
+- Rich Text Editor
+- Product Category
+- Product Tags
+- Product Thumbnail Upload
+- Product Gallery Upload
+
+Live Preview Panel
+
+====================================================
+
+Step 2: Product Type
+
+Selectable Product Types:
+
+- Ebook
+- PDF
+- Template
+- Digital Download
+- Video Course
+- Audio Product
+- Membership Resource
+- Software
+- AI Prompt Pack
+- Bundle
+- Other
+
+Dynamic fields appear based on selected type.
+
+====================================================
+
+Step 3: Files
+
+Upload System
+
+Allow:
+
+- PDF
+- ZIP
+- MP4
+- MP3
+- Images
+- Documents
+
+Features:
+
+- Drag and Drop Upload
+- Multiple Uploads
+- Upload Progress
+- File Validation
+- File Preview
+- Replace File
+- Delete File
+
+====================================================
+
+Step 4: Pricing
+
+Options:
+
+- Free
+- One-Time Payment
+- Subscription
+- Payment Plan
+
+Fields:
+
+- Price
+- Compare At Price
+- Discount Percentage
+- Currency
+- Coupon Support
+
+Preview revenue calculations.
+
+====================================================
+
+Step 5: Delivery Settings
+
+Options:
+
+- Instant Download
+- Email Delivery
+- Private Access Link
+- Membership Unlock
+
+Settings:
+
+- Download Limits
+- Expiration Date
+- Access Restrictions
+- Purchase Requirements
+
+====================================================
+
+Step 6: SEO
+
+Fields:
+
+- SEO Title
+- SEO Description
+- SEO Keywords
+- URL Slug
+- Open Graph Image
+
+Live SEO Preview
+
+====================================================
+
+Step 7: Publish
+
+Options:
+
+- Draft
+- Published
+- Scheduled
+
+Settings:
+
+- Publish Date
+- Visibility
+- Public
+- Unlisted
+- Private
+
+====================================================
+
+PRODUCT DETAIL PAGE
+
+Display:
+
+- Product Information
+- Sales Analytics
+- Revenue Analytics
+- Download Statistics
+- Conversion Metrics
+- Customer Activity
+
+====================================================
+
+DATABASE DESIGN
+
+Create tables:
+
+Products
+ProductFiles
+ProductImages
+ProductCategories
+ProductTags
+ProductPricing
+ProductAnalytics
+ProductDownloads
+
+Include:
+
+- UUID IDs
+- Timestamps
+- Soft Deletes
+- Proper Relationships
+- Indexes
+
+====================================================
+
+API ENDPOINTS
+
+Products
+
+POST /products
+GET /products
+GET /products/:id
+PUT /products/:id
+DELETE /products/:id
+
+Files
+
+POST /products/upload
+DELETE /products/files/:id
+
+Analytics
+
+GET /products/:id/analytics
+
+====================================================
+
+SECURITY
+
+Implement:
+
+- Authentication
+- Authorization
+- Rate Limiting
+- Input Validation
+- File Validation
+- Secure Downloads
+- Signed URLs
+- XSS Protection
+- SQL Injection Protection
+
+====================================================
+
+UI REQUIREMENTS
+
+Style:
+
+- Modern SaaS
+- Clean
+- Premium
+- Fast
+- Mobile Responsive
+
+Components:
+
+- Product Wizard
+- File Uploader
+- Rich Text Editor
+- Analytics Cards
+- Product Table
+- Product Grid
+- Search System
+- Filters
+- Preview Panels
+
+====================================================
+
+OUTPUT ORDER
+
+1. Architecture
+2. Folder Structure
+3. Database Schema
+4. API Design
+5. UI Components
+6. Page Layouts
+7. Complete Implementation
+
+Build production-quality code only.
+No placeholders.
+No mock functionality.
+Everything must be fully functional and scalable.

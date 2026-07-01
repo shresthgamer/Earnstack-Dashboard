@@ -1,0 +1,324 @@
+You are a senior SaaS architect and LMS engineer.
+
+Build a complete production-ready Course Creation & Learning Management Module for EarnStack.
+
+CONTEXT
+
+EarnStack is an all-in-one creator platform where users can create, market, and sell digital products.
+
+This module is ONLY responsible for Course Creation and Learning Management.
+
+Do NOT build:
+- Community
+- Payments
+- Email Marketing
+- Affiliate System
+- CRM
+
+Only Course Builder and LMS functionality.
+
+====================================================
+
+OBJECTIVE
+
+Build a course platform that rivals:
+
+- Kajabi
+- Teachable
+- Thinkific
+- LearnWorlds
+- Udemy
+- Skool Classroom
+
+====================================================
+
+PAGES TO BUILD
+
+1. Course Dashboard
+
+Features:
+
+- View all courses
+- Search courses
+- Filter courses
+- Sort by date
+- Sort by revenue
+- Sort by enrollments
+- Grid view
+- Table view
+
+Dashboard Metrics:
+
+- Total Courses
+- Published Courses
+- Draft Courses
+- Total Students
+- Completion Rate
+- Revenue
+
+====================================================
+
+2. Course Creation Wizard
+
+Step 1: Course Details
+
+Fields:
+
+- Course Name
+- Subtitle
+- Description
+- Rich Text Editor
+- Category
+- Tags
+- Difficulty Level
+- Estimated Duration
+- Thumbnail Upload
+- Course Trailer Upload
+
+Live Preview
+
+====================================================
+
+Step 2: Curriculum Builder
+
+Features:
+
+- Create Sections
+- Create Lessons
+- Unlimited Sections
+- Unlimited Lessons
+- Drag-and-Drop Reordering
+- Duplicate Lessons
+- Draft Lessons
+
+====================================================
+
+Step 3: Lesson Types
+
+Support:
+
+- Video Lesson
+- Text Lesson
+- PDF Lesson
+- Audio Lesson
+- Live Session
+- Downloadable Resource
+
+Features:
+
+- Upload files
+- Embed YouTube
+- Embed Vimeo
+- Rich content editor
+- Resource attachments
+
+====================================================
+
+Step 4: Quizzes
+
+Features:
+
+- Multiple Choice
+- True/False
+- Short Answer
+
+Settings:
+
+- Passing Score
+- Time Limit
+- Retakes Allowed
+- Random Questions
+
+====================================================
+
+Step 5: Certificates
+
+Features:
+
+- Certificate Templates
+- Auto Generate
+- Student Name
+- Completion Date
+- Verification ID
+- Download PDF
+
+====================================================
+
+Step 6: Pricing
+
+Options:
+
+- Free
+- Paid
+- Subscription
+- Payment Plan
+
+Fields:
+
+- Price
+- Discount
+- Coupons
+- Currency
+
+====================================================
+
+Step 7: Publish
+
+Options:
+
+- Draft
+- Published
+- Scheduled
+
+Visibility:
+
+- Public
+- Private
+- Unlisted
+
+====================================================
+
+STUDENT EXPERIENCE
+
+Course Player
+
+Features:
+
+- Sidebar Navigation
+- Lesson Progress
+- Continue Learning
+- Notes
+- Bookmarks
+- Resources
+- Full Screen Video
+
+====================================================
+
+PROGRESS TRACKING
+
+Track:
+
+- Lesson Completion
+- Section Completion
+- Course Completion
+- Watch Time
+- Quiz Results
+- Last Activity
+
+====================================================
+
+ANALYTICS
+
+Course Analytics
+
+Metrics:
+
+- Enrollments
+- Active Students
+- Completion Rate
+- Revenue
+- Engagement
+- Watch Time
+
+====================================================
+
+DATABASE TABLES
+
+Courses
+CourseSections
+CourseLessons
+CourseResources
+CourseQuizzes
+QuizQuestions
+QuizAttempts
+Enrollments
+StudentProgress
+Certificates
+
+Include:
+
+- UUIDs
+- Relationships
+- Timestamps
+- Soft Deletes
+- Indexes
+
+====================================================
+
+API ENDPOINTS
+
+Courses
+
+POST /courses
+GET /courses
+GET /courses/:id
+PUT /courses/:id
+DELETE /courses/:id
+
+Lessons
+
+POST /lessons
+PUT /lessons/:id
+DELETE /lessons/:id
+
+Progress
+
+POST /progress
+GET /progress
+
+Certificates
+
+GET /certificate/:id
+
+Analytics
+
+GET /courses/:id/analytics
+
+====================================================
+
+SECURITY
+
+Implement:
+
+- Authentication
+- Authorization
+- Rate Limiting
+- File Validation
+- Signed URLs
+- Secure Video Access
+- XSS Protection
+- SQL Injection Protection
+
+====================================================
+
+UI REQUIREMENTS
+
+Modern SaaS Design
+
+Components:
+
+- Course Builder
+- Curriculum Builder
+- Lesson Editor
+- Quiz Builder
+- Analytics Dashboard
+- Certificate Designer
+- Course Player
+
+Fully Mobile Responsive
+
+====================================================
+
+OUTPUT ORDER
+
+1. Architecture Diagram
+2. Folder Structure
+3. Database Schema
+4. API Specification
+5. UI Components
+6. Student Experience Design
+7. Full Production Implementation
+
+Generate enterprise-grade code only.
+No placeholders.
+Everything must be scalable and production ready.

@@ -1,0 +1,2796 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: EarnStack Product Creation Module API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: products
+    description: Product management
+  - name: files
+    description: File management
+  - name: analytics
+    description: Analytics and reporting
+  - name: categories
+    description: Category management
+  - name: courses
+    description: Course management and LMS
+  - name: curriculum
+    description: Course curriculum builder
+  - name: enrollments
+    description: Student enrollment and progress
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /products:
+    get:
+      operationId: listProducts
+      tags: [products]
+      summary: List all products
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [draft, published, scheduled, all]
+        - name: category
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: search
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: sortBy
+          in: query
+          schema:
+            type: string
+            enum: [createdAt, revenue, sales, name]
+        - name: sortOrder
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of products
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductListResponse"
+    post:
+      operationId: createProduct
+      tags: [products]
+      summary: Create a new product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /products/dashboard-stats:
+    get:
+      operationId: getProductDashboardStats
+      tags: [products]
+      summary: Get dashboard statistics
+      responses:
+        "200":
+          description: Dashboard statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /products/{id}:
+    get:
+      operationId: getProduct
+      tags: [products]
+      summary: Get a product by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Product details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Not found
+    put:
+      operationId: updateProduct
+      tags: [products]
+      summary: Update a product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductUpdate"
+      responses:
+        "200":
+          description: Updated product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+    delete:
+      operationId: deleteProduct
+      tags: [products]
+      summary: Delete a product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+
+  /products/{id}/publish:
+    post:
+      operationId: publishProduct
+      tags: [products]
+      summary: Publish a product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Published product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /products/{id}/analytics/{period}:
+    get:
+      operationId: fetchProductAnalytics
+      tags: [analytics]
+      summary: Get analytics for a product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: period
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [7d, 30d, 90d, 1y]
+      responses:
+        "200":
+          description: Product analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductAnalytics"
+
+  /products/{id}/files:
+    get:
+      operationId: listProductFiles
+      tags: [files]
+      summary: List files for a product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of files
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProductFile"
+
+  /products/upload:
+    post:
+      operationId: uploadProductFile
+      tags: [files]
+      summary: Upload a file for a product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FileUploadInput"
+      responses:
+        "201":
+          description: Uploaded file
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductFile"
+
+  /products/files/{fileId}:
+    delete:
+      operationId: deleteProductFile
+      tags: [files]
+      summary: Delete a product file
+      parameters:
+        - name: fileId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+
+  /categories:
+    get:
+      operationId: listCategories
+      tags: [categories]
+      summary: List product categories
+      responses:
+        "200":
+          description: List of categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+    post:
+      operationId: createCategory
+      tags: [categories]
+      summary: Create a category
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryInput"
+      responses:
+        "201":
+          description: Created category
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Category"
+
+  /analytics/overview:
+    get:
+      operationId: getAnalyticsOverview
+      tags: [analytics]
+      summary: Get overall analytics overview
+      parameters:
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [7d, 30d, 90d, 1y]
+      responses:
+        "200":
+          description: Analytics overview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyticsOverview"
+
+  /analytics/revenue-chart:
+    get:
+      operationId: getRevenueChart
+      tags: [analytics]
+      summary: Get revenue chart data
+      parameters:
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [7d, 30d, 90d, 1y]
+      responses:
+        "200":
+          description: Revenue chart data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RevenueDataPoint"
+
+  /analytics/top-products:
+    get:
+      operationId: getTopProducts
+      tags: [analytics]
+      summary: Get top performing products
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Top products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TopProduct"
+
+  /analytics/recent-sales:
+    get:
+      operationId: getRecentSales
+      tags: [analytics]
+      summary: Get recent sales activity
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Recent sales
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SaleEvent"
+
+  /courses/dashboard-stats:
+    get:
+      operationId: getCourseDashboardStats
+      tags: [courses]
+      summary: Get course dashboard statistics
+      responses:
+        "200":
+          description: Course dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseDashboardStats"
+
+  /courses:
+    get:
+      operationId: listCourses
+      tags: [courses]
+      summary: List all courses
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: ["string", "null"]
+            enum: [draft, published, scheduled, all]
+        - name: search
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: sortBy
+          in: query
+          schema:
+            type: string
+            enum: [createdAt, enrollments, revenue, title]
+        - name: sortOrder
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of courses
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseListResponse"
+    post:
+      operationId: createCourse
+      tags: [courses]
+      summary: Create a new course
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CourseCreate"
+      responses:
+        "201":
+          description: Course created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Course"
+
+  /courses/{id}:
+    get:
+      operationId: getCourse
+      tags: [courses]
+      summary: Get course by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Course
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Course"
+        "404":
+          description: Not found
+    put:
+      operationId: updateCourse
+      tags: [courses]
+      summary: Update a course
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CourseUpdate"
+      responses:
+        "200":
+          description: Updated course
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Course"
+    delete:
+      operationId: deleteCourse
+      tags: [courses]
+      summary: Delete a course
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+
+  /courses/{id}/curriculum:
+    get:
+      operationId: getCourseCurriculum
+      tags: [curriculum]
+      summary: Get course with full curriculum
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Course with curriculum
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseCurriculum"
+
+  /courses/{courseId}/sections:
+    post:
+      operationId: createCourseSection
+      tags: [curriculum]
+      summary: Add a section to a course
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CourseSectionInput"
+      responses:
+        "201":
+          description: Section created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseSection"
+
+  /courses/{courseId}/sections/{sectionId}:
+    put:
+      operationId: updateCourseSection
+      tags: [curriculum]
+      summary: Update a section
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: sectionId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CourseSectionInput"
+      responses:
+        "200":
+          description: Updated section
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseSection"
+    delete:
+      operationId: deleteCourseSection
+      tags: [curriculum]
+      summary: Delete a section
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: sectionId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+
+  /courses/{courseId}/sections/{sectionId}/lessons:
+    post:
+      operationId: createCourseLesson
+      tags: [curriculum]
+      summary: Add a lesson to a section
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: sectionId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CourseLessonInput"
+      responses:
+        "201":
+          description: Lesson created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseLesson"
+
+  /courses/{courseId}/lessons/{lessonId}:
+    put:
+      operationId: updateCourseLesson
+      tags: [curriculum]
+      summary: Update a lesson
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: lessonId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CourseLessonInput"
+      responses:
+        "200":
+          description: Updated lesson
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseLesson"
+    delete:
+      operationId: deleteCourseLesson
+      tags: [curriculum]
+      summary: Delete a lesson
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: lessonId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+
+  /courses/{id}/analytics/{period}:
+    get:
+      operationId: getCourseAnalytics
+      tags: [courses]
+      summary: Get course analytics
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: period
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [7d, 30d, 90d, 1y]
+      responses:
+        "200":
+          description: Course analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseAnalytics"
+
+  /courses/{id}/enroll:
+    post:
+      operationId: enrollStudent
+      tags: [enrollments]
+      summary: Enroll a student in a course
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EnrollmentInput"
+      responses:
+        "201":
+          description: Enrollment created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Enrollment"
+
+  /courses/{id}/enrollments:
+    get:
+      operationId: listCourseEnrollments
+      tags: [enrollments]
+      summary: List enrollments for a course
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of enrollments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Enrollment"
+
+  /certificates/{verificationId}:
+    get:
+      operationId: getCertificate
+      tags: [courses]
+      summary: Get certificate by verification ID
+      parameters:
+        - name: verificationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Certificate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Certificate"
+        "404":
+          description: Not found
+
+  /communities/dashboard-stats:
+    get:
+      operationId: getCommunityDashboardStats
+      summary: Get dashboard stats across all communities
+      tags: [Community]
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityDashboardStats"
+
+  /communities:
+    get:
+      operationId: listCommunities
+      summary: List communities
+      tags: [Community]
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of communities
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, total]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Community"
+                  total:
+                    type: integer
+    post:
+      operationId: createCommunity
+      summary: Create community
+      tags: [Community]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommunityInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Community"
+
+  /communities/{communityId}:
+    get:
+      operationId: getCommunity
+      summary: Get community by ID
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Community
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Community"
+        "404":
+          description: Not found
+    put:
+      operationId: updateCommunity
+      summary: Update community
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommunityInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Community"
+    delete:
+      operationId: deleteCommunity
+      summary: Delete community
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+
+  /communities/{communityId}/analytics:
+    get:
+      operationId: getCommunityAnalytics
+      summary: Get community analytics
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [7d, 30d, 90d]
+      responses:
+        "200":
+          description: Analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityAnalytics"
+
+  /communities/{communityId}/posts:
+    get:
+      operationId: listCommunityPosts
+      summary: List posts in a community
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: postType
+          in: query
+          schema:
+            type: string
+        - name: pinned
+          in: query
+          schema:
+            type: boolean
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Posts
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, total]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CommunityPost"
+                  total:
+                    type: integer
+    post:
+      operationId: createPost
+      summary: Create a post
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommunityPostInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityPost"
+
+  /communities/{communityId}/posts/{postId}:
+    put:
+      operationId: updatePost
+      summary: Update a post
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommunityPostInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityPost"
+    delete:
+      operationId: deletePost
+      summary: Delete a post
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+
+  /communities/{communityId}/posts/{postId}/pin:
+    post:
+      operationId: pinPost
+      summary: Pin or unpin a post
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pinned]
+              properties:
+                pinned:
+                  type: boolean
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityPost"
+
+  /communities/{communityId}/posts/{postId}/reactions:
+    post:
+      operationId: addReaction
+      summary: Add or remove a reaction
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reactionType, authorEmail]
+              properties:
+                reactionType:
+                  type: string
+                  enum: [like, love, fire, clap, celebrate]
+                authorEmail:
+                  type: string
+      responses:
+        "200":
+          description: Reaction toggled
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [added]
+                properties:
+                  added:
+                    type: boolean
+
+  /communities/{communityId}/posts/{postId}/comments:
+    get:
+      operationId: listComments
+      summary: List comments on a post
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Comments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CommunityComment"
+    post:
+      operationId: createComment
+      summary: Create a comment
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommunityCommentInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityComment"
+
+  /communities/{communityId}/posts/{postId}/comments/{commentId}:
+    put:
+      operationId: updateComment
+      summary: Update a comment
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: commentId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommunityCommentInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityComment"
+    delete:
+      operationId: deleteComment
+      summary: Delete a comment
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: commentId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+
+  /communities/{communityId}/members:
+    get:
+      operationId: listCommunityMembers
+      summary: List community members
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: role
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Members
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, total]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CommunityMember"
+                  total:
+                    type: integer
+
+  /communities/{communityId}/members/invite:
+    post:
+      operationId: inviteMember
+      summary: Invite a member
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [memberEmail]
+              properties:
+                memberEmail:
+                  type: string
+                memberName:
+                  type: string
+                role:
+                  type: string
+                  enum: [admin, moderator, member]
+      responses:
+        "201":
+          description: Invited
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityMember"
+
+  /communities/{communityId}/members/{memberId}:
+    put:
+      operationId: updateMember
+      summary: Update member role or ban status
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: memberId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role:
+                  type: string
+                  enum: [admin, moderator, member]
+                isBanned:
+                  type: boolean
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityMember"
+    delete:
+      operationId: removeMember
+      summary: Remove a member
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: memberId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Removed
+
+  /communities/{communityId}/events:
+    get:
+      operationId: listCommunityEvents
+      summary: List events
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: upcoming
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CommunityEventItem"
+    post:
+      operationId: createCommunityEvent
+      summary: Create an event
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommunityEventInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityEventItem"
+
+  /communities/{communityId}/events/{eventId}/rsvp:
+    post:
+      operationId: rsvpEvent
+      summary: RSVP to an event
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: eventId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [memberEmail]
+              properties:
+                memberEmail:
+                  type: string
+      responses:
+        "200":
+          description: RSVPd
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityEventItem"
+
+  /communities/{communityId}/notifications:
+    get:
+      operationId: listCommunityNotifications
+      summary: List notifications
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: recipientEmail
+          in: query
+          schema:
+            type: string
+        - name: unreadOnly
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Notifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CommunityNotification"
+
+  /communities/{communityId}/notifications/{notificationId}/read:
+    post:
+      operationId: markNotificationRead
+      summary: Mark notification as read
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: notificationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Marked read
+
+  /communities/{communityId}/reports:
+    get:
+      operationId: listCommunityReports
+      summary: List moderation reports
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, resolved, dismissed]
+      responses:
+        "200":
+          description: Reports
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CommunityReportItem"
+    post:
+      operationId: createReport
+      summary: File a report
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommunityReportInput"
+      responses:
+        "201":
+          description: Filed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityReportItem"
+
+  /communities/{communityId}/reports/{reportId}:
+    put:
+      operationId: resolveReport
+      summary: Resolve or dismiss a report
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: reportId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [resolved, dismissed]
+                resolvedBy:
+                  type: string
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityReportItem"
+
+  /communities/{communityId}/leaderboard:
+    get:
+      operationId: getCommunityLeaderboard
+      summary: Get points leaderboard
+      tags: [Community]
+      parameters:
+        - name: communityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Leaderboard
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LeaderboardEntry"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+
+    Product:
+      type: object
+      required: [id, name, status, productType, pricingType, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        subtitle:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        categoryId:
+          type: ["string", "null"]
+        categoryName:
+          type: ["string", "null"]
+        tags:
+          type: array
+          items:
+            type: string
+        thumbnailUrl:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [draft, published, scheduled]
+        productType:
+          type: string
+          enum: [ebook, pdf, template, digital_download, video_course, audio_product, membership_resource, software, ai_prompt_pack, bundle, other]
+        pricingType:
+          type: string
+          enum: [free, one_time, subscription, payment_plan]
+        price:
+          type: ["number", "null"]
+        compareAtPrice:
+          type: ["number", "null"]
+        currency:
+          type: string
+        deliveryType:
+          type: ["string", "null"]
+        downloadLimit:
+          type: ["integer", "null"]
+        expirationDays:
+          type: ["integer", "null"]
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        seoKeywords:
+          type: ["string", "null"]
+        slug:
+          type: ["string", "null"]
+        visibility:
+          type: string
+          enum: [public, unlisted, private]
+        publishedAt:
+          type: ["string", "null"]
+        scheduledAt:
+          type: ["string", "null"]
+        totalRevenue:
+          type: number
+        totalSales:
+          type: integer
+        totalDownloads:
+          type: integer
+        conversionRate:
+          type: number
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+        deletedAt:
+          type: ["string", "null"]
+
+    ProductInput:
+      type: object
+      required: [name, productType, pricingType]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        subtitle:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        categoryId:
+          type: ["string", "null"]
+        tags:
+          type: array
+          items:
+            type: string
+        thumbnailUrl:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [draft, published, scheduled]
+        productType:
+          type: string
+          enum: [ebook, pdf, template, digital_download, video_course, audio_product, membership_resource, software, ai_prompt_pack, bundle, other]
+        pricingType:
+          type: string
+          enum: [free, one_time, subscription, payment_plan]
+        price:
+          type: ["number", "null"]
+        compareAtPrice:
+          type: ["number", "null"]
+        currency:
+          type: string
+        deliveryType:
+          type: ["string", "null"]
+        downloadLimit:
+          type: ["integer", "null"]
+        expirationDays:
+          type: ["integer", "null"]
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        seoKeywords:
+          type: ["string", "null"]
+        slug:
+          type: ["string", "null"]
+        visibility:
+          type: string
+          enum: [public, unlisted, private]
+        scheduledAt:
+          type: ["string", "null"]
+
+    ProductUpdate:
+      type: object
+      properties:
+        name:
+          type: ["string", "null"]
+        subtitle:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        categoryId:
+          type: ["string", "null"]
+        tags:
+          type: array
+          items:
+            type: string
+        thumbnailUrl:
+          type: ["string", "null"]
+        status:
+          type: ["string", "null"]
+        productType:
+          type: ["string", "null"]
+        pricingType:
+          type: ["string", "null"]
+        price:
+          type: ["number", "null"]
+        compareAtPrice:
+          type: ["number", "null"]
+        currency:
+          type: ["string", "null"]
+        deliveryType:
+          type: ["string", "null"]
+        downloadLimit:
+          type: ["integer", "null"]
+        expirationDays:
+          type: ["integer", "null"]
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        seoKeywords:
+          type: ["string", "null"]
+        slug:
+          type: ["string", "null"]
+        visibility:
+          type: ["string", "null"]
+        scheduledAt:
+          type: ["string", "null"]
+
+    ProductListResponse:
+      type: object
+      required: [products, total, page, limit]
+      properties:
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/Product"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+
+    ProductFile:
+      type: object
+      required: [id, productId, fileName, fileType, fileSize, createdAt]
+      properties:
+        id:
+          type: string
+        productId:
+          type: string
+        fileName:
+          type: string
+        originalName:
+          type: string
+        fileType:
+          type: string
+        fileSize:
+          type: integer
+        url:
+          type: ["string", "null"]
+        downloadCount:
+          type: integer
+        createdAt:
+          type: string
+
+    FileUploadInput:
+      type: object
+      required: [productId, fileName, fileType, fileSize, fileData]
+      properties:
+        productId:
+          type: string
+        fileName:
+          type: string
+        fileType:
+          type: string
+        fileSize:
+          type: integer
+        fileData:
+          type: string
+          description: Base64 encoded file data
+
+    Category:
+      type: object
+      required: [id, name, createdAt]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: ["string", "null"]
+        icon:
+          type: ["string", "null"]
+        productCount:
+          type: integer
+        createdAt:
+          type: string
+
+    CategoryInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        description:
+          type: ["string", "null"]
+        icon:
+          type: ["string", "null"]
+
+    DashboardStats:
+      type: object
+      required: [totalProducts, publishedProducts, draftProducts, totalRevenue, totalSales, conversionRate, revenueGrowth, salesGrowth]
+      properties:
+        totalProducts:
+          type: integer
+        publishedProducts:
+          type: integer
+        draftProducts:
+          type: integer
+        scheduledProducts:
+          type: integer
+        totalRevenue:
+          type: number
+        totalSales:
+          type: integer
+        totalDownloads:
+          type: integer
+        conversionRate:
+          type: number
+        revenueGrowth:
+          type: number
+        salesGrowth:
+          type: number
+
+    ProductAnalytics:
+      type: object
+      required: [productId, revenue, sales, downloads, views, conversionRate, revenueChart, salesChart]
+      properties:
+        productId:
+          type: string
+        revenue:
+          type: number
+        sales:
+          type: integer
+        downloads:
+          type: integer
+        views:
+          type: integer
+        conversionRate:
+          type: number
+        revenueChart:
+          type: array
+          items:
+            $ref: "#/components/schemas/RevenueDataPoint"
+        salesChart:
+          type: array
+          items:
+            $ref: "#/components/schemas/RevenueDataPoint"
+
+    AnalyticsOverview:
+      type: object
+      required: [totalRevenue, totalSales, totalDownloads, totalViews, revenueGrowth, salesGrowth]
+      properties:
+        totalRevenue:
+          type: number
+        totalSales:
+          type: integer
+        totalDownloads:
+          type: integer
+        totalViews:
+          type: integer
+        revenueGrowth:
+          type: number
+        salesGrowth:
+          type: number
+
+    RevenueDataPoint:
+      type: object
+      required: [date, revenue, sales]
+      properties:
+        date:
+          type: string
+        revenue:
+          type: number
+        sales:
+          type: integer
+
+    TopProduct:
+      type: object
+      required: [id, name, revenue, sales, productType]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        revenue:
+          type: number
+        sales:
+          type: integer
+        productType:
+          type: string
+        thumbnailUrl:
+          type: ["string", "null"]
+
+    SaleEvent:
+      type: object
+      required: [id, productId, productName, amount, currency, createdAt]
+      properties:
+        id:
+          type: string
+        productId:
+          type: string
+        productName:
+          type: string
+        customerEmail:
+          type: ["string", "null"]
+        customerName:
+          type: ["string", "null"]
+        amount:
+          type: number
+        currency:
+          type: string
+        createdAt:
+          type: string
+
+    Course:
+      type: object
+      required: [id, title, status, visibility, pricingType, currency, totalEnrollments, totalRevenue, completionRate, difficulty, tags, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        subtitle:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        categoryId:
+          type: ["string", "null"]
+        categoryName:
+          type: ["string", "null"]
+        tags:
+          type: array
+          items:
+            type: string
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        estimatedDuration:
+          type: ["integer", "null"]
+        thumbnailUrl:
+          type: ["string", "null"]
+        trailerUrl:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [draft, published, scheduled]
+        visibility:
+          type: string
+          enum: [public, private, unlisted]
+        pricingType:
+          type: string
+          enum: [free, paid, subscription, payment_plan]
+        price:
+          type: ["number", "null"]
+        currency:
+          type: string
+        totalEnrollments:
+          type: integer
+        totalRevenue:
+          type: number
+        completionRate:
+          type: number
+        publishedAt:
+          type: ["string", "null"]
+        scheduledAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    CourseCreate:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        subtitle:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        categoryId:
+          type: ["string", "null"]
+        tags:
+          type: array
+          items:
+            type: string
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        estimatedDuration:
+          type: ["integer", "null"]
+        thumbnailUrl:
+          type: ["string", "null"]
+        trailerUrl:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [draft, published, scheduled]
+        visibility:
+          type: string
+          enum: [public, private, unlisted]
+        pricingType:
+          type: string
+          enum: [free, paid, subscription, payment_plan]
+        price:
+          type: ["number", "null"]
+        currency:
+          type: string
+        scheduledAt:
+          type: ["string", "null"]
+
+    CourseUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        subtitle:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        categoryId:
+          type: ["string", "null"]
+        tags:
+          type: array
+          items:
+            type: string
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        estimatedDuration:
+          type: ["integer", "null"]
+        thumbnailUrl:
+          type: ["string", "null"]
+        trailerUrl:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [draft, published, scheduled]
+        visibility:
+          type: string
+          enum: [public, private, unlisted]
+        pricingType:
+          type: string
+          enum: [free, paid, subscription, payment_plan]
+        price:
+          type: ["number", "null"]
+        currency:
+          type: string
+        scheduledAt:
+          type: ["string", "null"]
+
+    CourseListResponse:
+      type: object
+      required: [courses, total, page, limit]
+      properties:
+        courses:
+          type: array
+          items:
+            $ref: "#/components/schemas/Course"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+
+    CourseSection:
+      type: object
+      required: [id, courseId, title, position, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        courseId:
+          type: string
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        position:
+          type: integer
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    CourseSectionInput:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        description:
+          type: ["string", "null"]
+        position:
+          type: integer
+
+    CourseLesson:
+      type: object
+      required: [id, courseId, sectionId, title, lessonType, position, isFree, isDraft, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        courseId:
+          type: string
+        sectionId:
+          type: string
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        lessonType:
+          type: string
+          enum: [video, text, pdf, audio, live_session, resource]
+        content:
+          type: ["string", "null"]
+        videoUrl:
+          type: ["string", "null"]
+        videoDuration:
+          type: ["integer", "null"]
+        position:
+          type: integer
+        isFree:
+          type: boolean
+        isDraft:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    CourseLessonInput:
+      type: object
+      required: [title, lessonType]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        description:
+          type: ["string", "null"]
+        lessonType:
+          type: string
+          enum: [video, text, pdf, audio, live_session, resource]
+        content:
+          type: ["string", "null"]
+        videoUrl:
+          type: ["string", "null"]
+        videoDuration:
+          type: ["integer", "null"]
+        isFree:
+          type: boolean
+        isDraft:
+          type: boolean
+        position:
+          type: integer
+
+    CourseSectionWithLessons:
+      type: object
+      required: [id, courseId, title, position, lessons, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        courseId:
+          type: string
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        position:
+          type: integer
+        lessons:
+          type: array
+          items:
+            $ref: "#/components/schemas/CourseLesson"
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    CourseCurriculum:
+      type: object
+      required: [id, title, sections, totalLessons, totalDuration]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        sections:
+          type: array
+          items:
+            $ref: "#/components/schemas/CourseSectionWithLessons"
+        totalLessons:
+          type: integer
+        totalDuration:
+          type: integer
+
+    CourseAnalytics:
+      type: object
+      required: [courseId, enrollments, activeStudents, completionRate, revenue, watchTime, enrollmentChart]
+      properties:
+        courseId:
+          type: string
+        enrollments:
+          type: integer
+        activeStudents:
+          type: integer
+        completionRate:
+          type: number
+        revenue:
+          type: number
+        watchTime:
+          type: integer
+        enrollmentChart:
+          type: array
+          items:
+            $ref: "#/components/schemas/RevenueDataPoint"
+
+    CourseDashboardStats:
+      type: object
+      required: [totalCourses, publishedCourses, draftCourses, totalStudents, completionRate, totalRevenue]
+      properties:
+        totalCourses:
+          type: integer
+        publishedCourses:
+          type: integer
+        draftCourses:
+          type: integer
+        totalStudents:
+          type: integer
+        completionRate:
+          type: number
+        totalRevenue:
+          type: number
+
+    Enrollment:
+      type: object
+      required: [id, courseId, studentEmail, progress, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        courseId:
+          type: string
+        studentEmail:
+          type: string
+        studentName:
+          type: ["string", "null"]
+        progress:
+          type: integer
+        completedAt:
+          type: ["string", "null"]
+        lastAccessedAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    EnrollmentInput:
+      type: object
+      required: [studentEmail]
+      properties:
+        studentEmail:
+          type: string
+          format: email
+        studentName:
+          type: ["string", "null"]
+
+    Certificate:
+      type: object
+      required: [id, enrollmentId, courseId, studentName, studentEmail, courseName, verificationId, issuedAt, createdAt]
+      properties:
+        id:
+          type: string
+        enrollmentId:
+          type: string
+        courseId:
+          type: string
+        studentName:
+          type: string
+        studentEmail:
+          type: string
+        courseName:
+          type: string
+        verificationId:
+          type: string
+        issuedAt:
+          type: string
+        createdAt:
+          type: string
+
+    CommunityDashboardStats:
+      type: object
+      required: [totalCommunities, totalMembers, activeCommunities, totalPosts, postsToday, newMembersToday, engagementRate]
+      properties:
+        totalCommunities:
+          type: integer
+        totalMembers:
+          type: integer
+        activeCommunities:
+          type: integer
+        totalPosts:
+          type: integer
+        postsToday:
+          type: integer
+        newMembersToday:
+          type: integer
+        engagementRate:
+          type: number
+
+    CommunityInput:
+      type: object
+      required: [name, slug]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        slug:
+          type: string
+          minLength: 1
+        description:
+          type: ["string", "null"]
+        logoUrl:
+          type: ["string", "null"]
+        coverImageUrl:
+          type: ["string", "null"]
+        category:
+          type: ["string", "null"]
+        tags:
+          type: array
+          items:
+            type: string
+        privacy:
+          type: string
+          enum: [public, private, paid, invite_only]
+        status:
+          type: string
+          enum: [active, archived]
+        ownerId:
+          type: string
+
+    Community:
+      type: object
+      required: [id, name, slug, privacy, status, totalMembers, totalPosts, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        slug:
+          type: string
+        description:
+          type: ["string", "null"]
+        logoUrl:
+          type: ["string", "null"]
+        coverImageUrl:
+          type: ["string", "null"]
+        category:
+          type: ["string", "null"]
+        tags:
+          type: array
+          items:
+            type: string
+        privacy:
+          type: string
+          enum: [public, private, paid, invite_only]
+        status:
+          type: string
+          enum: [active, archived]
+        ownerId:
+          type: string
+        totalMembers:
+          type: integer
+        totalPosts:
+          type: integer
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+        deletedAt:
+          type: ["string", "null"]
+
+    CommunityMember:
+      type: object
+      required: [id, communityId, memberEmail, role, points, level, isBanned, joinedAt, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        communityId:
+          type: string
+        memberEmail:
+          type: string
+        memberName:
+          type: ["string", "null"]
+        memberAvatar:
+          type: ["string", "null"]
+        role:
+          type: string
+          enum: [owner, admin, moderator, member]
+        points:
+          type: integer
+        level:
+          type: integer
+        isBanned:
+          type: boolean
+        joinedAt:
+          type: string
+        lastActiveAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    CommunityPostInput:
+      type: object
+      required: [authorEmail, postType, content]
+      properties:
+        authorEmail:
+          type: string
+        authorName:
+          type: ["string", "null"]
+        postType:
+          type: string
+          enum: [text, image, video, poll, file, announcement]
+        content:
+          type: string
+          minLength: 1
+        mediaUrls:
+          type: array
+          items:
+            type: string
+        pollOptions:
+          type: array
+          items:
+            type: object
+            required: [option, votes]
+            properties:
+              option:
+                type: string
+              votes:
+                type: integer
+        isPinned:
+          type: boolean
+        isDraft:
+          type: boolean
+        scheduledAt:
+          type: ["string", "null"]
+
+    CommunityPost:
+      type: object
+      required: [id, communityId, authorEmail, postType, content, isPinned, isDraft, viewCount, likeCount, commentCount, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        communityId:
+          type: string
+        authorEmail:
+          type: string
+        authorName:
+          type: ["string", "null"]
+        postType:
+          type: string
+          enum: [text, image, video, poll, file, announcement]
+        content:
+          type: string
+        mediaUrls:
+          type: array
+          items:
+            type: string
+        pollOptions:
+          type: array
+          nullable: true
+          items:
+            type: object
+            required: [option, votes]
+            properties:
+              option:
+                type: string
+              votes:
+                type: integer
+        isPinned:
+          type: boolean
+        isDraft:
+          type: boolean
+        scheduledAt:
+          type: ["string", "null"]
+        viewCount:
+          type: integer
+        likeCount:
+          type: integer
+        commentCount:
+          type: integer
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+        deletedAt:
+          type: ["string", "null"]
+
+    CommunityCommentInput:
+      type: object
+      required: [authorEmail, content]
+      properties:
+        authorEmail:
+          type: string
+        authorName:
+          type: ["string", "null"]
+        content:
+          type: string
+          minLength: 1
+        parentId:
+          type: ["string", "null"]
+
+    CommunityComment:
+      type: object
+      required: [id, postId, communityId, authorEmail, content, likeCount, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        postId:
+          type: string
+        communityId:
+          type: string
+        authorEmail:
+          type: string
+        authorName:
+          type: ["string", "null"]
+        content:
+          type: string
+        parentId:
+          type: ["string", "null"]
+        likeCount:
+          type: integer
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+        deletedAt:
+          type: ["string", "null"]
+
+    CommunityEventInput:
+      type: object
+      required: [title, eventType, startTime]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        description:
+          type: ["string", "null"]
+        eventType:
+          type: string
+          enum: [online, offline]
+        location:
+          type: ["string", "null"]
+        meetingUrl:
+          type: ["string", "null"]
+        coverImageUrl:
+          type: ["string", "null"]
+        startTime:
+          type: string
+        endTime:
+          type: ["string", "null"]
+        maxAttendees:
+          type: ["integer", "null"]
+        isPublished:
+          type: boolean
+
+    CommunityEventItem:
+      type: object
+      required: [id, communityId, title, eventType, startTime, rsvpCount, isPublished, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        communityId:
+          type: string
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        eventType:
+          type: string
+          enum: [online, offline]
+        location:
+          type: ["string", "null"]
+        meetingUrl:
+          type: ["string", "null"]
+        coverImageUrl:
+          type: ["string", "null"]
+        startTime:
+          type: string
+        endTime:
+          type: ["string", "null"]
+        rsvpCount:
+          type: integer
+        maxAttendees:
+          type: ["integer", "null"]
+        isPublished:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    CommunityNotification:
+      type: object
+      required: [id, communityId, recipientEmail, type, title, isRead, createdAt]
+      properties:
+        id:
+          type: string
+        communityId:
+          type: string
+        recipientEmail:
+          type: string
+        type:
+          type: string
+          enum: [new_comment, new_post, mention, event_reminder, announcement]
+        title:
+          type: string
+        body:
+          type: ["string", "null"]
+        isRead:
+          type: boolean
+        referenceId:
+          type: ["string", "null"]
+        referenceType:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    CommunityReportInput:
+      type: object
+      required: [reporterEmail, targetType, targetId, reason]
+      properties:
+        reporterEmail:
+          type: string
+        targetType:
+          type: string
+          enum: [post, comment, member]
+        targetId:
+          type: string
+        reason:
+          type: string
+        description:
+          type: ["string", "null"]
+
+    CommunityReportItem:
+      type: object
+      required: [id, communityId, reporterEmail, targetType, targetId, reason, status, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        communityId:
+          type: string
+        reporterEmail:
+          type: string
+        targetType:
+          type: string
+          enum: [post, comment, member]
+        targetId:
+          type: string
+        reason:
+          type: string
+        description:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [pending, resolved, dismissed]
+        resolvedBy:
+          type: ["string", "null"]
+        resolvedAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    CommunityAnalytics:
+      type: object
+      required: [memberGrowth, dailyActiveUsers, engagementRate, topPosts, topMembers, healthScore, chartData]
+      properties:
+        memberGrowth:
+          type: number
+        dailyActiveUsers:
+          type: integer
+        engagementRate:
+          type: number
+        topPosts:
+          type: array
+          items:
+            $ref: "#/components/schemas/CommunityPost"
+        topMembers:
+          type: array
+          items:
+            $ref: "#/components/schemas/CommunityMember"
+        healthScore:
+          type: number
+        chartData:
+          type: array
+          items:
+            type: object
+            required: [date, members, posts, comments]
+            properties:
+              date:
+                type: string
+              members:
+                type: integer
+              posts:
+                type: integer
+              comments:
+                type: integer
+
+    LeaderboardEntry:
+      type: object
+      required: [memberId, memberEmail, memberName, points, level, rank]
+      properties:
+        memberId:
+          type: string
+        memberEmail:
+          type: string
+        memberName:
+          type: ["string", "null"]
+        memberAvatar:
+          type: ["string", "null"]
+        points:
+          type: integer
+        level:
+          type: integer
+        rank:
+          type: integer

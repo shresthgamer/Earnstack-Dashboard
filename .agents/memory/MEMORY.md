@@ -1,0 +1,3 @@
+- [Orval query hooks pattern](orval-query-hooks.md) — orval generates queries as `export function use*` (not `export const use*`), mutations as `export const use*`
+- [Analytics path param fix](analytics-path-param.md) — `/products/{id}/analytics/{period}` must use path param not query param to avoid Orval TS2308 Params name collision
+- [DB lib rebuild rule](db-lib-rebuild.md) — after changing lib/db schema, run `pnpm run typecheck:libs` before leaf package typechecks or imports will fail

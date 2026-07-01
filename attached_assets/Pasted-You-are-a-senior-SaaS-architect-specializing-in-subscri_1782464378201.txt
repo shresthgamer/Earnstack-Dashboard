@@ -1,0 +1,439 @@
+You are a senior SaaS architect specializing in subscription platforms.
+
+Build a complete production-ready Membership Management Module for EarnStack.
+
+====================================================
+
+PROJECT CONTEXT
+
+EarnStack is an all-in-one creator business platform where creators can:
+
+• Sell Digital Products
+• Sell Courses
+• Build Communities
+• Run Membership Programs
+• Create Websites
+• Build Sales Funnels
+• Sell Subscriptions
+
+This module is ONLY responsible for Membership Management.
+
+Do NOT build:
+- Payments
+- Checkout
+- Affiliate
+- CRM
+- Email Marketing
+
+Only Membership functionality.
+
+====================================================
+
+OBJECTIVE
+
+Build a membership system that rivals:
+
+- Kajabi Memberships
+- Patreon
+- Circle
+- Mighty Networks
+- Skool
+- Podia Memberships
+
+====================================================
+
+PAGES TO BUILD
+
+1. Membership Dashboard
+
+Display:
+
+- Total Members
+- Active Members
+- Trial Members
+- Expired Members
+- Monthly Recurring Revenue (MRR)
+- Annual Recurring Revenue (ARR)
+- Churn Rate
+- New Members
+- Membership Growth
+- Active Plans
+
+====================================================
+
+2. Membership Plans
+
+Creators can create unlimited plans.
+
+Fields:
+
+- Membership Name
+- Description
+- Cover Image
+- Icon
+- Category
+- Tags
+
+Pricing
+
+- Free
+- Monthly
+- Quarterly
+- Yearly
+- Lifetime
+
+Settings
+
+- Trial Days
+- Setup Fee
+- Cancellation Policy
+- Renewal Settings
+- Grace Period
+
+====================================================
+
+3. Access Control Builder
+
+Allow creators to control access.
+
+Grant access to:
+
+✓ Digital Products
+✓ Courses
+✓ Communities
+✓ Downloads
+✓ Videos
+✓ Documents
+✓ Premium Pages
+✓ Live Events
+✓ Coaching
+✓ Future Content
+
+Support:
+
+- Drip Content
+- Unlock Dates
+- Sequential Unlock
+- Instant Access
+
+====================================================
+
+4. Member Management
+
+Features
+
+- Search Members
+- Filter Members
+- Suspend Member
+- Ban Member
+- Upgrade Plan
+- Downgrade Plan
+- Cancel Membership
+- Refund Membership
+- Manual Enrollment
+
+Member Profile
+
+Display
+
+- Avatar
+- Email
+- Plan
+- Join Date
+- Renewal Date
+- Purchases
+- Courses
+- Products
+- Community Access
+- Activity Timeline
+
+====================================================
+
+5. Member Portal
+
+Members can:
+
+View Dashboard
+
+Continue Courses
+
+Download Products
+
+Access Community
+
+View Membership Benefits
+
+Manage Subscription
+
+Update Billing
+
+Update Profile
+
+Change Password
+
+Invoices
+
+====================================================
+
+6. Drip Content
+
+Schedule content release.
+
+Support
+
+After Signup
+
+Specific Date
+
+Weekly
+
+Monthly
+
+Manual Unlock
+
+Lesson Completion
+
+====================================================
+
+7. Subscription Management
+
+Allow members to:
+
+Upgrade
+
+Downgrade
+
+Pause Subscription
+
+Resume Subscription
+
+Cancel Subscription
+
+Renew Subscription
+
+Change Billing Cycle
+
+====================================================
+
+8. Analytics
+
+Charts
+
+MRR
+
+ARR
+
+Revenue Growth
+
+Retention Rate
+
+Churn Rate
+
+Lifetime Value
+
+Average Revenue Per User
+
+Plan Popularity
+
+Member Growth
+
+Active vs Inactive
+
+====================================================
+
+9. Notifications
+
+Automatic notifications
+
+Welcome
+
+Trial Ending
+
+Payment Failed
+
+Renewal Reminder
+
+Membership Expired
+
+New Content Released
+
+Community Invite
+
+Course Released
+
+====================================================
+
+DATABASE TABLES
+
+MembershipPlans
+
+MembershipFeatures
+
+MembershipBenefits
+
+Subscriptions
+
+SubscriptionHistory
+
+MemberProfiles
+
+MembershipAccess
+
+DripSchedules
+
+MembershipInvoices
+
+MembershipAnalytics
+
+MembershipNotifications
+
+MembershipCoupons
+
+MembershipTransactions
+
+All tables should include:
+
+UUID IDs
+
+Foreign Keys
+
+Indexes
+
+Soft Deletes
+
+Created At
+
+Updated At
+
+Audit Logs
+
+====================================================
+
+API ENDPOINTS
+
+Membership Plans
+
+POST /membership-plans
+
+GET /membership-plans
+
+PUT /membership-plans/:id
+
+DELETE /membership-plans/:id
+
+Subscriptions
+
+POST /subscriptions
+
+GET /subscriptions
+
+PUT /subscriptions/:id
+
+DELETE /subscriptions/:id
+
+Members
+
+GET /members
+
+GET /members/:id
+
+PUT /members/:id
+
+Analytics
+
+GET /membership/analytics
+
+====================================================
+
+SECURITY
+
+JWT Authentication
+
+Role Based Access
+
+Permission Middleware
+
+Rate Limiting
+
+Input Validation
+
+Secure APIs
+
+Audit Logging
+
+Encryption for Sensitive Data
+
+====================================================
+
+UI REQUIREMENTS
+
+Premium SaaS Design
+
+Dark Mode
+
+Light Mode
+
+Responsive Design
+
+Beautiful Dashboards
+
+Animated Statistics
+
+Data Tables
+
+Modern Forms
+
+Advanced Filters
+
+Loading Skeletons
+
+Empty States
+
+Success/Error Toasts
+
+====================================================
+
+INTEGRATIONS
+
+This module must integrate with:
+
+- User Service
+- Product Module
+- Course Module
+- Community Module
+- Payment Module
+- Email Marketing Module
+- CRM Module
+- Analytics Module
+
+====================================================
+
+OUTPUT ORDER
+
+1. System Architecture
+
+2. Folder Structure
+
+3. Database Schema
+
+4. API Specification
+
+5. UI Wireframe
+
+6. Component List
+
+7. Complete Backend
+
+8. Complete Frontend
+
+9. Testing
+
+10. Documentation
+
+Everything must be enterprise-grade, scalable, modular, and production-ready.
+
+No placeholder code.
+No mock APIs.
+No demo components.
+
+Build this as if EarnStack will support millions of creators worldwide.

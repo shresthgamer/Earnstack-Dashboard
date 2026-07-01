@@ -1,0 +1,306 @@
+You are a senior SaaS architect and community platform engineer.
+
+Build a complete production-ready Community Module for EarnStack.
+
+CONTEXT
+
+EarnStack is an all-in-one creator platform where creators can sell products, courses, memberships, and build communities.
+
+This module is ONLY responsible for Community Management.
+
+Do NOT build:
+- Products
+- Courses
+- Payments
+- Email Marketing
+- CRM
+
+Only Community functionality.
+
+====================================================
+
+OBJECTIVE
+
+Build a modern community platform that rivals:
+
+- Skool
+- Circle
+- Facebook Groups
+- Discord Communities
+- Mighty Networks
+
+====================================================
+
+PAGES TO BUILD
+
+1. Community Dashboard
+
+Features:
+
+- Total Members
+- Active Members
+- New Members
+- Engagement Rate
+- Posts Today
+- Comments Today
+
+====================================================
+
+2. Community Creation
+
+Fields:
+
+- Community Name
+- Description
+- Community Logo
+- Cover Image
+- Category
+- Tags
+
+Privacy:
+
+- Public
+- Private
+- Paid Access
+- Invite Only
+
+====================================================
+
+3. Community Feed
+
+Features:
+
+- Create Post
+- Edit Post
+- Delete Post
+- Pin Post
+- Schedule Post
+- Draft Post
+
+Post Types:
+
+- Text
+- Image
+- Video
+- Poll
+- File Upload
+- Announcement
+
+====================================================
+
+4. Comments System
+
+Features:
+
+- Replies
+- Nested Comments
+- Reactions
+- Mentions
+- Attachments
+
+====================================================
+
+5. Member Directory
+
+Features:
+
+- Search Members
+- Filter Members
+- Member Profiles
+- Roles
+
+Roles:
+
+- Owner
+- Admin
+- Moderator
+- Member
+
+====================================================
+
+6. Events
+
+Features:
+
+- Create Event
+- Online Event
+- Offline Event
+- RSVP
+- Event Calendar
+- Event Reminders
+
+====================================================
+
+7. Notifications
+
+Types:
+
+- New Comment
+- New Post
+- Mention
+- Event Reminder
+- Announcement
+
+====================================================
+
+8. Moderation
+
+Features:
+
+- Report Post
+- Remove Content
+- Ban Member
+- Warning System
+- Approval Queue
+
+====================================================
+
+9. Gamification
+
+Features:
+
+- Points
+- Levels
+- Badges
+- Leaderboards
+- Achievements
+
+====================================================
+
+10. Analytics
+
+Metrics:
+
+- Member Growth
+- Daily Active Users
+- Engagement Rate
+- Top Posts
+- Top Members
+- Community Health Score
+
+====================================================
+
+DATABASE TABLES
+
+Communities
+CommunityMembers
+Posts
+Comments
+Reactions
+Events
+Notifications
+Reports
+Badges
+Achievements
+MemberLevels
+
+Include:
+
+- UUID IDs
+- Relationships
+- Timestamps
+- Soft Deletes
+- Indexes
+
+====================================================
+
+API ENDPOINTS
+
+Communities
+
+POST /communities
+GET /communities
+GET /communities/:id
+PUT /communities/:id
+DELETE /communities/:id
+
+Posts
+
+POST /posts
+GET /posts
+PUT /posts/:id
+DELETE /posts/:id
+
+Comments
+
+POST /comments
+PUT /comments/:id
+DELETE /comments/:id
+
+Members
+
+GET /members
+POST /members/invite
+
+Events
+
+POST /events
+GET /events
+
+Analytics
+
+GET /communities/:id/analytics
+
+====================================================
+
+SECURITY
+
+Implement:
+
+- Authentication
+- Authorization
+- Role Permissions
+- Rate Limiting
+- Spam Detection
+- Content Moderation
+- XSS Protection
+- SQL Injection Protection
+
+====================================================
+
+UI REQUIREMENTS
+
+Modern SaaS Design
+
+Components:
+
+- Community Feed
+- Post Editor
+- Poll Builder
+- Event Calendar
+- Member Directory
+- Notification Center
+- Analytics Dashboard
+
+Mobile Responsive
+
+====================================================
+
+INTEGRATIONS
+
+Must be designed to connect with:
+
+- Product Module
+- Course Module
+- Membership Module
+- Affiliate Module
+- Email Marketing Module
+- Analytics Module
+
+====================================================
+
+OUTPUT ORDER
+
+1. Architecture Diagram
+2. Folder Structure
+3. Database Schema
+4. API Specification
+5. UI Components
+6. Community Experience Flow
+7. Full Production Implementation
+
+Generate enterprise-grade production-ready code only.
+
+No placeholders.
+No mock data.
+Everything must be scalable.
